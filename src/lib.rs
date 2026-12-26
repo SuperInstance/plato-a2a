@@ -449,7 +449,10 @@ mod tests {
     #[test]
     fn multiple_agents_overlapping_capabilities_ranked() {
         let mut reg = AgentRegistry::new();
-        reg.register(make_card("a1", vec!["codegen", "review", "testing", "deploy"]));
+        reg.register(make_card(
+            "a1",
+            vec!["codegen", "review", "testing", "deploy"],
+        ));
         reg.register(make_card("a2", vec!["codegen", "review"]));
         reg.register(make_card("a3", vec!["codegen"]));
         let best = reg.find_best_for(&["codegen", "review", "testing"]);
